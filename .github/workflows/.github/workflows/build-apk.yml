@@ -1,0 +1,39 @@
+
+name: Build MAHFUZ AI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Extract Android project
+        run: unzip MAHFUZ-AI-Kotlin-Starter.zip -d .
+
+      - name: Build APK
+        working-directory: MAHFUZ-AI
+        run: gradle --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MAHFUZ-AI-APK
+          path: MAHFUZ-AI/app/build/outputs/apk/debug/app-debug.apk
