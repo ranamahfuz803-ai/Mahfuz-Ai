@@ -1,26 +1,21 @@
-# MAHFUZ AI
+# MAHFUZ AI — Android Starter
 
-প্রথম Android Kotlin সংস্করণ: CameraX দিয়ে লাইভ ক্যামেরা প্রিভিউ।
+Kotlin + CameraX ভিত্তিক প্রথম Android সংস্করণ। অ্যাপ চালু হলে Camera permission চায় এবং অনুমতি পেলে ব্যাক ক্যামেরার লাইভ প্রিভিউ দেখায়।
 
-## Build APK with GitHub Actions
-1. এই প্রজেক্টের সব ফাইল GitHub repository-তে আপলোড করুন।
-2. Actions tab খুলুন।
-3. `Build MAHFUZ AI APK` workflow নির্বাচন করুন।
-4. `Run workflow` চাপুন।
-5. Build শেষ হলে Artifacts থেকে `MAHFUZ-AI-debug-apk` ডাউনলোড করুন।
+## Build with GitHub Actions
 
-## বর্তমান অবস্থা
-- Kotlin Android app skeleton
+Repository root-এ `.github/workflows/build-apk.yml` রাখুন। Workflow ZIP থেকে `MAHFUZ-AI/` project extract করে `assembleDebug` চালায়। Build সফল হলে Actions run-এর Artifacts থেকে APK নামানো যাবে।
+
+## Current scope
+- Kotlin Android application
 - CameraX live preview
-- Camera এবং microphone permission request
-- GitHub Actions debug APK workflow
+- Runtime camera permission
+- GitHub Actions debug APK build
 
-## পরবর্তী কাজ
-- Continuous vision analysis
-- Bengali voice input/output
-- Online AI integration
-- Offline AI integration
-- Conversation and visual context memory
+## Not included yet
+- AI visual understanding / continuous scene analysis
+- Bengali speech recognition and speech output
+- Online AI API integration
+- Offline on-device AI
 
-## Privacy
-ক্যামেরা ও মাইক্রোফোন ব্যবহারের আগে Android permission চাওয়া হয়। এই প্রাথমিক সংস্করণ ভিডিও বা অডিও কোথাও আপলোড করে না।
+এই ফিচারগুলো পরের ধাপে যোগ হবে। বর্তমান সংস্করণে ক্যামেরার ভিডিও বা অডিও কোনো সার্ভারে পাঠানো হয় না।
